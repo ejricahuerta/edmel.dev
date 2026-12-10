@@ -9,7 +9,7 @@ const TOOLS = [
   "PostgreSQL",
   "Supabase",
   "Snowflake",
-  "AWS · EC2 · Lambda",
+  "AWS EC2 / Lambda",
   "Docker",
   "GitHub Actions",
   "SAML 2.0 / OAuth 2.0",
@@ -48,7 +48,6 @@ export function Ticker() {
             className="ed-ticker-item"
             aria-hidden={i >= TOOLS.length ? true : undefined}
           >
-            <span className="ed-ticker-dot" />
             {t}
           </span>
         ))}

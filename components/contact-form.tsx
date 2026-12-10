@@ -189,7 +189,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
 
       <div className="ed-form-actions">
         <span className="ed-comment">// no obligation, just a conversation</span>
-        <Button onClick={() => void submit()} disabled={isSubmitting} arrow={!isSubmitting}>
+        <Button onClick={() => void submit()} disabled={isSubmitting}>
           {isSubmitting ? "Sending…" : "Get it production-ready"}
         </Button>
       </div>

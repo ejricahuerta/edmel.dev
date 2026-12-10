@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { ArchDiagram } from "@/components/case-study/arch-diagram";
 import { Shot } from "@/components/case-study/shot";
 import { type Stat, StatStrip } from "@/components/case-study/stat-strip";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { Squiggle } from "@/components/squiggle";
-import { Button, Chips, Mark, SpecList } from "@/components/ui";
+import { Button, Chips, SpecList } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "6ixBack — reconciling e-Transfer payments by reading the inbox",
@@ -32,9 +31,9 @@ export const metadata: Metadata = {
 
 const STATS: Stat[] = [
   { id: "loc", value: "138k", label: "lines of code, two runtimes" },
-  { id: "tables", value: "37", label: "postgres tables · 26 live migrations" },
-  { id: "tests", value: "186", label: "test files · vitest + xunit" },
-  { id: "routes", value: "195", label: "api routes · 17 vertical slices" },
+  { id: "tables", value: "37", label: "postgres tables, 26 live migrations" },
+  { id: "tests", value: "186", label: "test files, vitest + xunit" },
+  { id: "routes", value: "195", label: "api routes in 17 vertical slices" },
   { id: "primitives", value: "43", label: "design-system primitives" },
   { id: "processors", value: "0", label: "payment processors", accent: true },
 ];
@@ -43,21 +42,12 @@ export default function SixBackCaseStudy() {
   return (
     <>
       <SiteNav base="/" current="Case study" />
-
-      {/* Sections 1-3 render without Reveal: this page's value is indexable
-          prose, and .ed-reveal starts at opacity 0 until client JS runs. Each
-          Reveal below wraps exactly one section — its 0.06 threshold is
-          relative to the observed box, so a wrapper much taller than the
-          viewport can never intersect enough to un-hide itself. */}
       <main id="main">
       <div className="ed-container">
         <header className="ed-hero">
           <div className="ed-hero-copy">
-            <span className="ed-eyebrow">Case study</span>
             <h1 className="ed-display-l">
-              6ixBack.
-              <br />
-              <span className="is-quiet">Toronto pickup volleyball.</span>
+              6ixBack: Toronto pickup volleyball with no payment processor
             </h1>
             <p className="ed-lede">
               Hosts post drop-ins, leagues and tournaments. Players reserve spots.
@@ -82,20 +72,19 @@ export default function SixBackCaseStudy() {
 
           <div className="ed-window">
             <div className="ed-window-bar">
-              <span className="ed-window-dot is-live" aria-hidden />
+              <span className="ed-window-dot" aria-hidden />
               <span className="ed-window-title">6ixback.json</span>
-              <span className="ed-window-meta">// live</span>
             </div>
             <div className="ed-window-body">
               <SpecList
                 items={[
                   ["timeline", "Apr – Sep 2026"],
                   ["status", "live in production"],
-                  ["scale", "138k lines · 186 test files"],
-                  ["runtimes", "Next.js 16 · .NET 10"],
+                  ["scale", "138k lines, 186 test files"],
+                  ["runtimes", "Next.js 16 and .NET 10"],
                 ]}
               />
-              <Button href="https://6ixback.ca" variant="ghost" external arrow>
+              <Button href="https://6ixback.ca" variant="ghost" external>
                 6ixback.ca
               </Button>
             </div>
@@ -105,14 +94,14 @@ export default function SixBackCaseStudy() {
 
       <section className="ed-section" id="at-a-glance" aria-labelledby="at-a-glance-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="at-a-glance-heading">at a glance</h2>
+        <h2 className="ed-label" id="at-a-glance-heading">At a glance</h2>
         <StatStrip stats={STATS} />
         </div>
       </section>
 
       <section className="ed-section" id="reconciliation" aria-labelledby="reconciliation-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="reconciliation-heading">payment reconciliation, not payment processing</h2>
+        <h2 className="ed-label" id="reconciliation-heading">Payment reconciliation, not payment processing</h2>
         <div className="ed-intro">
           <p className="ed-body">
             Every other booking product I could copy starts from the same
@@ -125,7 +114,6 @@ export default function SixBackCaseStudy() {
         </div>
         <div className="ed-services">
           <div className="ed-service">
-            <span className="ed-service-n">// 01</span>
             <h3 className="ed-h2">A signed code, per signup</h3>
             <div className="ed-service-d">
               Every reservation mints a short code derived from the signup itself
@@ -135,7 +123,6 @@ export default function SixBackCaseStudy() {
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 02</span>
             <h3 className="ed-h2">The money never touches the platform</h3>
             <div className="ed-service-d">
               The player e-Transfers the host directly and pastes the code in the
@@ -159,7 +146,6 @@ export default function SixBackCaseStudy() {
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 03</span>
             <h3 className="ed-h2">Read the inbox, not the webhook</h3>
             <div className="ed-service-d">
               With the host&apos;s consent, the platform reads the host&apos;s own
@@ -171,7 +157,6 @@ export default function SixBackCaseStudy() {
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 04</span>
             <h3 className="ed-h2">The part nobody sees</h3>
             <div className="ed-service-d">
               A per-game reconciliation view, so when a host asks &ldquo;why is
@@ -195,8 +180,7 @@ export default function SixBackCaseStudy() {
 
       <section className="ed-section" id="architecture" aria-labelledby="architecture-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="architecture-heading">architecture</h2>
-        <Reveal>
+        <h2 className="ed-label" id="architecture-heading">Architecture</h2>
           <figure className="cs-figure">
             <ArchDiagram />
             <figcaption className="ed-comment">
@@ -228,14 +212,12 @@ export default function SixBackCaseStudy() {
               </li>
             </ul>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="screens" aria-labelledby="screens-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="screens-heading">what it looks like</h2>
-        <Reveal>
+        <h2 className="ed-label" id="screens-heading">What it looks like</h2>
           <div className="cs-shots">
             <Shot
               slug="browse"
@@ -256,14 +238,12 @@ export default function SixBackCaseStudy() {
               alt="The match nights schedule for week one, broken into tiers. Each row gives a twenty-minute slot, the serving and receiving teams, the running set score, which team referees, and a scorecard link that requires signing in to score live."
             />
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="practice" aria-labelledby="practice-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="practice-heading">built to survive its own maintainer</h2>
-        <Reveal>
+        <h2 className="ed-label" id="practice-heading">Built to survive its own maintainer</h2>
           <div className="ed-services">
             <div className="ed-service">
               <span className="ed-service-n">// tests</span>
@@ -310,14 +290,12 @@ export default function SixBackCaseStudy() {
               </div>
             </div>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="decisions" aria-labelledby="decisions-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="decisions-heading">decisions I&apos;d defend</h2>
-        <Reveal>
+        <h2 className="ed-label" id="decisions-heading">Decisions I&apos;d defend</h2>
           <div className="ed-cards">
             <article className="ed-decision">
               <h3 className="ed-h3">Poll, don&apos;t webhook</h3>
@@ -356,20 +334,18 @@ export default function SixBackCaseStudy() {
                 into it from there.</p>
             </article>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="stack" aria-labelledby="stack-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="stack-heading">stack</h2>
-        <Reveal>
+        <h2 className="ed-label" id="stack-heading">Stack</h2>
           <div className="cs-stack-cols">
             <div className="ed-service">
               <span className="ed-service-n">// web</span>
               <ul className="ed-dash">
-                <li>Next.js 16 · App Router</li>
-                <li>React 19 · server components</li>
+                <li>Next.js 16 (App Router)</li>
+                <li>React 19 server components</li>
                 <li>TypeScript</li>
                 <li>Tailwind CSS v4</li>
                 <li>Zod at every boundary</li>
@@ -379,54 +355,42 @@ export default function SixBackCaseStudy() {
             <div className="ed-service">
               <span className="ed-service-n">// api</span>
               <ul className="ed-dash">
-                <li>ASP.NET Core · .NET 10</li>
-                <li>EF Core · Npgsql</li>
+                <li>ASP.NET Core on .NET 10</li>
+                <li>EF Core with Npgsql</li>
                 <li>Vertical slice features</li>
                 <li>Transactional outbox</li>
-                <li>xUnit · Testcontainers</li>
+                <li>xUnit and Testcontainers</li>
               </ul>
             </div>
             <div className="ed-service">
               <span className="ed-service-n">// infra</span>
               <ul className="ed-dash">
                 <li>Postgres 16</li>
-                <li>Docker Compose · Coolify</li>
-                <li>Vercel · cron + blob storage</li>
-                <li>Gmail API · read-only</li>
-                <li>Resend · transactional email</li>
+                <li>Docker Compose on Coolify</li>
+                <li>Vercel cron and blob storage</li>
+                <li>Gmail API, read-only</li>
+                <li>Resend for transactional email</li>
                 <li>Self-hosted WhatsApp HTTP API</li>
               </ul>
             </div>
           </div>
-        </Reveal>
         </div>
       </section>
 
-      <div className="ed-container ed-cta-wrap">
-        <div className="ed-window ed-cta">
-          <div className="ed-window-bar">
-            <span className="ed-window-dot is-live" aria-hidden />
-            <span className="ed-window-title">next_steps.md</span>
-            <span className="ed-window-meta">// currently taking on new projects</span>
-          </div>
-          <div className="ed-window-body">
-            <h2 className="ed-display-l">
-              Your problem is weirder than a payment form.
-              <br />
-              <span className="is-quiet">Good. Those are the </span>
-              <Mark>fun ones.</Mark>
-            </h2>
-            <div className="ed-cta-actions">
-              <Button href="/#contact" arrow>
-                Start a project
-              </Button>
-              <Button href="/#work" variant="secondary">
-                Back to the index
-              </Button>
-            </div>
+      <section className="ed-section ed-cta" aria-labelledby="cta-heading">
+        <div className="ed-container">
+          <h2 className="ed-display-l" id="cta-heading">
+            If your problem is weirder than a payment form, I want to hear it.
+          </h2>
+          <p className="ed-lede">Those are the projects I do my best work on.</p>
+          <div className="ed-cta-actions">
+            <Button href="/#contact">Start a project</Button>
+            <Button href="/#work" variant="secondary">
+              Back to the index
+            </Button>
           </div>
         </div>
-      </div>
+      </section>
       </main>
 
       <SiteFooter base="/" />

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { HeroPrompt } from "@/components/hero-prompt";
 import { KnownIssues } from "@/components/known-issues";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { Squiggle } from "@/components/squiggle";
 import { Ticker } from "@/components/ticker";
-import { Arrow, Button, Chips, Mark, Section, StatusPill } from "@/components/ui";
+import { Button, Chips, Section } from "@/components/ui";
 
 export default function Home() {
   return (
@@ -17,15 +16,11 @@ export default function Home() {
         <div className="ed-container">
           <div className="ed-hero">
             <div className="ed-hero-copy">
-              <span className="ed-eyebrow">Rescue engineering · Toronto</span>
               <h1 className="ed-display-xl">
-                Enterprise quality.
-                <br />
-                <span className="is-quiet">Startup </span>
-                <Mark>speed.</Mark>
+                I make vibe-coded apps safe to put in front of paying customers.
               </h1>
               <p className="ed-lede">
-                You vibe-coded something real. Now it looks like{" "}
+                You built it fast with AI, and people want it. Now it looks like{" "}
                 <Squiggle
                   variant="warn"
                   code="AiSlopDetected"
@@ -51,11 +46,11 @@ export default function Home() {
                 >
                   data isn&apos;t locked down
                 </Squiggle>
-                . I de-slop the UI, harden auth &amp; storage, and rebuild what
-                can&apos;t be saved.
+                . I clean up the UI, harden auth and storage, and rebuild the
+                parts that can&apos;t be saved.
               </p>
               <div className="ed-hero-actions">
-                <Button href="#contact" arrow>
+                <Button href="#contact">
                   Start a rescue
                 </Button>
                 <Button href="#work" variant="secondary">
@@ -70,10 +65,9 @@ export default function Home() {
 
         <Ticker />
 
-        <Section id="services" label="what I fix">
-          <Reveal className="ed-services">
+        <Section id="services" label="What I fix">
+          <div className="ed-services">
             <article className="ed-service">
-              <span className="ed-service-n">// 01</span>
               <h3 className="ed-h2">
                 De-slop the{" "}
                 <Squiggle
@@ -95,7 +89,6 @@ export default function Home() {
               </p>
             </article>
             <article className="ed-service">
-              <span className="ed-service-n">// 02</span>
               <h3 className="ed-h2">
                 Lock down your{" "}
                 <Squiggle
@@ -117,7 +110,6 @@ export default function Home() {
               </p>
             </article>
             <article className="ed-service">
-              <span className="ed-service-n">// 03</span>
               <h3 className="ed-h2">
                 Stabilize what you{" "}
                 <Squiggle
@@ -139,7 +131,6 @@ export default function Home() {
               </p>
             </article>
             <article className="ed-service">
-              <span className="ed-service-n">// 04</span>
               <h3 className="ed-h2">
                 Rebuild what{" "}
                 <Squiggle
@@ -160,17 +151,16 @@ export default function Home() {
                 Phased, not a six-month freeze.
               </p>
             </article>
-          </Reveal>
+          </div>
         </Section>
 
-        <Section id="work" label="shipped products">
-          <Reveal>
+        <Section id="work" label="Shipped work">
+          <div>
             <div className="ed-intro">
               <p className="ed-h3">The Rosetta Suite</p>
               <p className="ed-body">
-                3 live AI-powered tools. One umbrella brand. Each shipped from
-                concept to production as apps that don’t read as generated
-                filler.
+                Three AI tools under one name, each taken from idea to a live
+                product.
               </p>
               <Chips items={["SvelteKit", "Supabase", "OpenAI API", "Stripe", "PostHog", "Vercel"]} />
             </div>
@@ -179,7 +169,7 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">Chart Rosetta</h3>
                   <span className="ed-card-url">
-                    chartrosetta.com <Arrow external />
+                    chartrosetta.com
                   </span>
                 </div>
                 <div className="ed-card-desc">
@@ -209,7 +199,7 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">Report Rosetta</h3>
                   <span className="ed-card-url">
-                    reportrosetta.com <Arrow external />
+                    reportrosetta.com
                   </span>
                 </div>
                 <div className="ed-card-desc">
@@ -240,7 +230,7 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">Lead Rosetta</h3>
                   <span className="ed-card-url">
-                    leadrosetta.ednsy.com <Arrow external />
+                    leadrosetta.ednsy.com
                   </span>
                 </div>
                 <div className="ed-card-desc">
@@ -277,11 +267,8 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">nah.meter</h3>
                   <span className="ed-card-url">
-                    read the case study <Arrow />
+                    read the case study
                   </span>
-                  <StatusPill status="resolved" className="ed-card-tag">
-                    case study
-                  </StatusPill>
                 </div>
                 <div className="ed-card-desc">
                   Reads every{" "}
@@ -310,8 +297,7 @@ export default function Home() {
             <div className="ed-intro">
               <p className="ed-h3">Client builds</p>
               <p className="ed-body">
-                Live production sites for local businesses. Designed, built, and
-                shipped end to end.
+                Sites I designed, built and shipped for local businesses.
               </p>
             </div>
             <div className="ed-cards">
@@ -319,11 +305,8 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">6ixBack</h3>
                   <span className="ed-card-url">
-                    read the case study <Arrow />
+                    read the case study
                   </span>
-                  <StatusPill status="resolved" className="ed-card-tag">
-                    case study
-                  </StatusPill>
                 </div>
                 <div className="ed-card-desc">
                   Toronto and the GTA&apos;s home for{" "}
@@ -341,7 +324,7 @@ export default function Home() {
                     pickup volleyball
                   </Squiggle>
                   : browse drop-ins, join leagues, and host games with direct
-                  e-Transfer to captains. Zero platform fees — and no payment
+                  e-Transfer to captains. No platform fees, and no payment
                   processor anywhere in the system.
                 </div>
               </Link>
@@ -349,7 +332,7 @@ export default function Home() {
                 <div className="ed-card-head">
                   <h3 className="ed-h2">Clear We Go</h3>
                   <span className="ed-card-url">
-                    clearwego.ca <Arrow external />
+                    clearwego.ca
                   </span>
                 </div>
                 <div className="ed-card-desc">
@@ -373,40 +356,32 @@ export default function Home() {
               </a>
             </div>
             <a href="#contact" className="ed-more">
-              // more in the works, get in touch
+              More in progress. Get in touch if you want to see it.
             </a>
-          </Reveal>
+          </div>
         </Section>
 
-        <Section id="known-issues" label="known issues" count={5}>
+        <Section id="known-issues" label="Problems I get hired for">
           <KnownIssues />
         </Section>
 
-        <div className="ed-container ed-cta-wrap">
-          <div className="ed-window ed-cta">
-            <div className="ed-window-bar">
-              <span className="ed-window-dot is-live" aria-hidden />
-              <span className="ed-window-title">next_steps.md</span>
-              <span className="ed-window-meta">// currently taking rescue projects</span>
-            </div>
-            <div className="ed-window-body">
-              <h2 className="ed-display-l">
-                Don&apos;t ship the demo
-                <br />
-                <span className="is-quiet">as the </span>
-                <Mark>product.</Mark>
-              </h2>
-              <div className="ed-cta-actions">
-                <Button href="#contact" arrow>
-                  Get it production-ready
-                </Button>
-                <Button href="/work/6ixback" variant="secondary">
-                  Read the 6ixBack case study
-                </Button>
-              </div>
+        <section className="ed-section ed-cta" aria-labelledby="cta-heading">
+          <div className="ed-container">
+            <h2 className="ed-display-l" id="cta-heading">
+              Don&apos;t ship the demo as the product.
+            </h2>
+            <p className="ed-lede">
+              I&apos;m taking on rescue projects now. Tell me what&apos;s broken and
+              I&apos;ll tell you what I&apos;d fix first.
+            </p>
+            <div className="ed-cta-actions">
+              <Button href="#contact">Get it production-ready</Button>
+              <Button href="/work/6ixback" variant="secondary">
+                Read the 6ixBack case study
+              </Button>
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
       <SiteFooter />

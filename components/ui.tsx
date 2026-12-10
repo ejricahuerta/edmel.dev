@@ -53,19 +53,10 @@ export function Fixline({ width = 240, strokeWidth = 5, amplitude = 5 }: { width
   );
 }
 
-export function Arrow({ external = false }: { external?: boolean }) {
-  return (
-    <span className="ed-arrow" aria-hidden>
-      {external ? "\u2197" : "\u2192"}
-    </span>
-  );
-}
-
-export function SectionLabel({ id, count, children }: { id?: string; count?: number; children: ReactNode }) {
+export function SectionLabel({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <h2 className="ed-label" id={id}>
       {children}
-      {count != null ? <span className="ed-label-count">({count})</span> : null}
     </h2>
   );
 }
@@ -148,12 +139,10 @@ export function SpecList({ items }: { items: [string, ReactNode][] }) {
 export function Section({
   id,
   label,
-  count,
   children,
 }: {
   id?: string;
   label?: string;
-  count?: number;
   children: ReactNode;
 }) {
   const hid = id ? `${id}-heading` : undefined;
@@ -161,9 +150,7 @@ export function Section({
     <section className="ed-section" id={id} aria-labelledby={label ? hid : undefined}>
       <div className="ed-container">
         {label ? (
-          <SectionLabel id={hid} count={count}>
-            {label}
-          </SectionLabel>
+          <SectionLabel id={hid}>{label}</SectionLabel>
         ) : null}
         {children}
       </div>
@@ -174,7 +161,6 @@ export function Section({
 export function Button({
   variant = "primary",
   size = "md",
-  arrow = false,
   block = false,
   href,
   external = false,
@@ -186,7 +172,6 @@ export function Button({
 }: {
   variant?: "primary" | "secondary" | "ghost";
   size?: "md" | "sm";
-  arrow?: boolean;
   block?: boolean;
   href?: string;
   external?: boolean;
@@ -199,12 +184,7 @@ export function Button({
   const cls = ["ed-btn", `ed-btn-${variant}`, size === "sm" ? "ed-btn-sm" : null, block ? "ed-btn-block" : null, className]
     .filter(Boolean)
     .join(" ");
-  const body = (
-    <>
-      {children}
-      {arrow ? <Arrow external={external} /> : null}
-    </>
-  );
+  const body = children;
 
   if (href && external) {
     return (

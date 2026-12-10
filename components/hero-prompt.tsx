@@ -62,9 +62,7 @@ export function HeroPrompt() {
   return (
     <Window
       id="contact"
-      live
       title={isExpanded ? "rescue_request.json" : "ask_edmel"}
-      meta={!isExpanded ? "// 2 spots left this quarter" : undefined}
     >
       {!isExpanded ? (
         <>
