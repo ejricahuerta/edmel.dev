@@ -23,7 +23,7 @@ export function SiteNav({
   const links: [string, string][] = [
     ["Services", `${base}#services`],
     ["Work", `${base}#work`],
-    ["Known issues", `${base}#known-issues`],
+    ["Problems", `${base}#known-issues`],
     ["Case study", "/work/6ixback"],
   ];
 
@@ -105,17 +105,16 @@ export function SiteNav({
         <div className="ed-sheet" id="mobile-menu">
           <div className="ed-container">
             <ul>
-              {links.map(([label, href], i) => (
+              {links.map(([label, href]) => (
                 <li key={label}>
                   <Link href={href} onClick={() => setOpen(false)} aria-current={current === label ? "page" : undefined}>
                     {label}
-                    <span>0{i + 1}</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="ed-sheet-foot">
-              <Button href={`${base}#contact`} block arrow onClick={() => setOpen(false)}>
+              <Button href={`${base}#contact`} block onClick={() => setOpen(false)}>
                 Start a rescue
               </Button>
               <div className="ed-socials">

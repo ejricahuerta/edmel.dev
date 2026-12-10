@@ -2,21 +2,20 @@ import type { Metadata } from "next";
 import { ArchDiagram } from "@/components/case-study/arch-diagram";
 import { Shot } from "@/components/case-study/shot";
 import { type Stat, StatStrip } from "@/components/case-study/stat-strip";
-import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { Squiggle } from "@/components/squiggle";
-import { Button, Chips, Mark, SpecList } from "@/components/ui";
+import { Button, Chips, SpecList } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "6ixBack — reconciling e-Transfer payments by reading the inbox",
+  title: "6ixBack: reconciling e-Transfer payments by reading the inbox",
   description:
     "Case study: a two-tier Next.js and ASP.NET Core platform for Toronto pickup volleyball, where money moves player-to-host by Interac e-Transfer and the platform reconciles payments from the host's own inbox. No payment processor.",
   alternates: { canonical: "/work/6ixback" },
   openGraph: {
     type: "article",
     url: "/work/6ixback",
-    title: "6ixBack — payment reconciliation, not payment processing",
+    title: "6ixBack: reconciling payments without a payment processor",
     description:
       "A volleyball platform with no payment processor. Signed payment codes, reconciled against the host's own Interac e-Transfer notifications.",
     images: [
@@ -32,9 +31,9 @@ export const metadata: Metadata = {
 
 const STATS: Stat[] = [
   { id: "loc", value: "138k", label: "lines of code, two runtimes" },
-  { id: "tables", value: "37", label: "postgres tables · 26 live migrations" },
-  { id: "tests", value: "186", label: "test files · vitest + xunit" },
-  { id: "routes", value: "195", label: "api routes · 17 vertical slices" },
+  { id: "tables", value: "37", label: "postgres tables, 26 live migrations" },
+  { id: "tests", value: "186", label: "test files, vitest + xunit" },
+  { id: "routes", value: "195", label: "api routes in 17 vertical slices" },
   { id: "primitives", value: "43", label: "design-system primitives" },
   { id: "processors", value: "0", label: "payment processors", accent: true },
 ];
@@ -43,28 +42,16 @@ export default function SixBackCaseStudy() {
   return (
     <>
       <SiteNav base="/" current="Case study" />
-
-      {/* Sections 1-3 render without Reveal: this page's value is indexable
-          prose, and .ed-reveal starts at opacity 0 until client JS runs. Each
-          Reveal below wraps exactly one section — its 0.06 threshold is
-          relative to the observed box, so a wrapper much taller than the
-          viewport can never intersect enough to un-hide itself. */}
       <main id="main">
       <div className="ed-container">
         <header className="ed-hero">
           <div className="ed-hero-copy">
-            <span className="ed-eyebrow">Case study</span>
             <h1 className="ed-display-l">
-              6ixBack.
-              <br />
-              <span className="is-quiet">Toronto pickup volleyball.</span>
+              6ixBack: Toronto pickup volleyball with no payment processor
             </h1>
             <p className="ed-lede">
               Hosts post drop-ins, leagues and tournaments. Players reserve spots.
-              The money moves player-to-host by Interac e-Transfer — no platform
-              cut, no merchant account, no payment processor. Which means nothing
-              ever tells the platform who paid. So I built the thing that works it
-              out.
+              Players pay hosts directly by Interac e-Transfer, so the platform takes no cut and has no merchant account or payment processor. That also means nothing tells the platform who paid, so I built the part that works it out.
             </p>
             <Chips
               items={[
@@ -82,20 +69,18 @@ export default function SixBackCaseStudy() {
 
           <div className="ed-window">
             <div className="ed-window-bar">
-              <span className="ed-window-dot is-live" aria-hidden />
-              <span className="ed-window-title">6ixback.json</span>
-              <span className="ed-window-meta">// live</span>
+              <span className="ed-window-title">Project facts</span>
             </div>
             <div className="ed-window-body">
               <SpecList
                 items={[
                   ["timeline", "Apr – Sep 2026"],
                   ["status", "live in production"],
-                  ["scale", "138k lines · 186 test files"],
-                  ["runtimes", "Next.js 16 · .NET 10"],
+                  ["scale", "138k lines, 186 test files"],
+                  ["runtimes", "Next.js 16 and .NET 10"],
                 ]}
               />
-              <Button href="https://6ixback.ca" variant="ghost" external arrow>
+              <Button href="https://6ixback.ca" variant="ghost" external>
                 6ixback.ca
               </Button>
             </div>
@@ -105,14 +90,14 @@ export default function SixBackCaseStudy() {
 
       <section className="ed-section" id="at-a-glance" aria-labelledby="at-a-glance-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="at-a-glance-heading">at a glance</h2>
+        <h2 className="ed-label" id="at-a-glance-heading">At a glance</h2>
         <StatStrip stats={STATS} />
         </div>
       </section>
 
       <section className="ed-section" id="reconciliation" aria-labelledby="reconciliation-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="reconciliation-heading">payment reconciliation, not payment processing</h2>
+        <h2 className="ed-label" id="reconciliation-heading">Payment reconciliation, not payment processing</h2>
         <div className="ed-intro">
           <p className="ed-body">
             Every other booking product I could copy starts from the same
@@ -125,7 +110,6 @@ export default function SixBackCaseStudy() {
         </div>
         <div className="ed-services">
           <div className="ed-service">
-            <span className="ed-service-n">// 01</span>
             <h3 className="ed-h2">A signed code, per signup</h3>
             <div className="ed-service-d">
               Every reservation mints a short code derived from the signup itself
@@ -135,11 +119,10 @@ export default function SixBackCaseStudy() {
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 02</span>
             <h3 className="ed-h2">The money never touches the platform</h3>
             <div className="ed-service-d">
               The player e-Transfers the host directly and pastes the code in the
-              message.{" "}
+              message. There&apos;s{" "}
               <Squiggle
                 variant="warn"
                 code="NoWebhookAvailable"
@@ -151,16 +134,14 @@ export default function SixBackCaseStudy() {
                   </>
                 }
               >
-                No Stripe.
-              </Squiggle>{" "}
-              No merchant account, no percentage, no chargeback surface, and
-              nothing in scope for PCI — because there is no card anywhere in the
-              system to put in scope.
+                no Stripe
+              </Squiggle>
+              , no merchant account or percentage, and no chargebacks. Nothing
+              is in scope for PCI, because no card ever enters the system.
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 03</span>
-            <h3 className="ed-h2">Read the inbox, not the webhook</h3>
+            <h3 className="ed-h2">Confirming payment from the host&apos;s inbox</h3>
             <div className="ed-service-d">
               With the host&apos;s consent, the platform reads the host&apos;s own
               inbox over a read-only Google scope they can revoke at any time. It
@@ -171,23 +152,15 @@ export default function SixBackCaseStudy() {
             </div>
           </div>
           <div className="ed-service">
-            <span className="ed-service-n">// 04</span>
-            <h3 className="ed-h2">The part nobody sees</h3>
+            <h3 className="ed-h2">Showing hosts who still owes</h3>
             <div className="ed-service-d">
-              A per-game reconciliation view, so when a host asks &ldquo;why is
-              this one still unpaid&rdquo; there is an answer instead of a shrug.
-              And a daily job that warns a host before their inbox authorization
-              lapses — because an expiry nobody notices is a payments outage that
-              looks like nothing at all.
+              Each game has a reconciliation view, so when a host asks &ldquo;why is this one still unpaid&rdquo; the answer is on screen. A daily job also warns hosts before their inbox authorization lapses. If it expired unnoticed, payments would silently stop matching.
             </div>
           </div>
         </div>
         <div className="cs-note">
           <p className="ed-body">
-            The honest trade-off: inbound reconciliation is polled, not pushed,
-            and it always will be. There is no webhook for a bank transfer
-            between two strangers. Everything in the design follows from
-            accepting that instead of wishing it away.
+            The trade-off is that reconciliation is polled and always will be. Banks don&apos;t send a webhook when one stranger e-Transfers another, and the rest of the design is built around that.
           </p>
         </div>
         </div>
@@ -195,20 +168,17 @@ export default function SixBackCaseStudy() {
 
       <section className="ed-section" id="architecture" aria-labelledby="architecture-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="architecture-heading">architecture</h2>
-        <Reveal>
+        <h2 className="ed-label" id="architecture-heading">Architecture</h2>
           <figure className="cs-figure">
             <ArchDiagram />
             <figcaption className="ed-comment">
-              // two runtimes, one credential boundary, and the reconciliation
-              loop picked out in lime
+              Two runtimes, one credential boundary. The reconciliation loop is highlighted in lime.
             </figcaption>
           </figure>
           <div className="cs-note">
             <ul className="ed-dash">
               <li>
-                the web tier holds no database credentials — every read and write
-                goes through the API over an authenticated service call, so the
+                the web tier holds no database credentials; every read and write goes through the API over an authenticated service call, so the
                 API is the only code path that can reach the data
               </li>
               <li>
@@ -218,77 +188,69 @@ export default function SixBackCaseStudy() {
               </li>
               <li>
                 those same seven jobs are also HTTP endpoints, so the schedule can
-                live in Vercel Cron or inside the container with no code change —
-                the deployment target is a config decision, not a rewrite
+                live in Vercel Cron or inside the container, and switching between them is a config change
               </li>
               <li>
-                anything that must not be lost on the way out — an email, a
-                WhatsApp post — is written to a transactional outbox in the same
+                anything that must not be lost on the way out, like an email or a WhatsApp post, is written to a transactional outbox in the same
                 transaction as the thing that caused it, then drained with retries
               </li>
             </ul>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="screens" aria-labelledby="screens-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="screens-heading">what it looks like</h2>
-        <Reveal>
+        <h2 className="ed-label" id="screens-heading">What it looks like</h2>
           <div className="cs-shots">
             <Shot
               slug="browse"
               url="6ixback.ca/browse"
-              caption="// browse — desktop and mobile"
+              caption="Browse, on desktop and mobile"
               alt="The browse page listing upcoming drop-ins. Each card shows the date, start time, skill level, venue and neighbourhood, a pip row counting spots taken against capacity, and a reserve button with the price. A sidebar explains that unpaid spots cancel three hours before start and that players e-Transfer their host directly, with no card and no service fee."
             />
             <Shot
               slug="standings"
               url="6ixback.ca/league/standings"
-              caption="// league standings — desktop and mobile"
+              caption="League standings, on desktop and mobile"
               alt="A league standings table for a live season, ranked by MMR and showing win-loss record, point differential and points for and against per team, with each team tagged by tier. The header tracks week one of thirteen, nine teams, and the prize pool."
             />
             <Shot
               slug="matches"
               url="6ixback.ca/league/matches"
-              caption="// match nights — desktop and mobile"
+              caption="Match nights, on desktop and mobile"
               alt="The match nights schedule for week one, broken into tiers. Each row gives a twenty-minute slot, the serving and receiving teams, the running set score, which team referees, and a scorecard link that requires signing in to score live."
             />
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="practice" aria-labelledby="practice-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="practice-heading">built to survive its own maintainer</h2>
-        <Reveal>
+        <h2 className="ed-label" id="practice-heading">Built to survive its own maintainer</h2>
           <div className="ed-services">
             <div className="ed-service">
-              <span className="ed-service-n">// tests</span>
+              
               <h3 className="ed-h2">186 test files, on both runtimes</h3>
               <div className="ed-service-d">
-                Unit tests sit beside the pure logic they cover — payment
-                matching, recurrence rules, roster removal, redirect
+                Unit tests sit beside the pure logic they cover: payment matching, recurrence rules, roster removal, redirect
                 sanitisation. The API suite boots the real application and runs
                 against a genuine Postgres in a throwaway container, rather than
                 pretending an in-memory provider is a database.
               </div>
             </div>
             <div className="ed-service">
-              <span className="ed-service-n">// ci</span>
+              
               <h3 className="ed-h2">Four workflows, one required gate</h3>
               <div className="ed-service-d">
                 Lint, typecheck and unit tests on the web side; the API suite
                 against a Postgres service container. Every change to either
-                package must carry a changeset, enforced as a merge gate — with a
-                documented escape hatch, because dogma loses to a typo fix. The
+                package must carry a changeset, enforced as a merge gate, with a documented escape hatch for typo fixes. The
                 two packages version and release independently.
               </div>
             </div>
             <div className="ed-service">
-              <span className="ed-service-n">// migrations</span>
+              
               <h3 className="ed-h2">A re-platform done in the open</h3>
               <div className="ed-service-d">
                 The schema was rebuilt once already. 26 live migrations, a written
@@ -299,25 +261,20 @@ export default function SixBackCaseStudy() {
               </div>
             </div>
             <div className="ed-service">
-              <span className="ed-service-n">// the contract</span>
+              
               <h3 className="ed-h2">43 primitives and a written rule</h3>
               <div className="ed-service-d">
                 A design system with a living specimen page, governed by an
-                explicit use / extend / deviate rule — and an audit that logs
-                every place the app deviates anyway. A design system nobody can
-                cheat quietly is the only kind that survives contact with a
-                deadline.
+                explicit use / extend / deviate rule, plus an audit that logs every place the app deviates anyway, so shortcuts taken under deadline stay visible.
               </div>
             </div>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="decisions" aria-labelledby="decisions-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="decisions-heading">decisions I&apos;d defend</h2>
-        <Reveal>
+        <h2 className="ed-label" id="decisions-heading">Key decisions</h2>
           <div className="ed-cards">
             <article className="ed-decision">
               <h3 className="ed-h3">Poll, don&apos;t webhook</h3>
@@ -327,49 +284,41 @@ export default function SixBackCaseStudy() {
             </article>
             <article className="ed-decision">
               <h3 className="ed-h3">No realtime layer</h3>
-              <p>No sockets. Liveness is server-rendered revalidation and an
-                explicit refresh. A volleyball roster changes a few times an hour,
-                not a few times a second — a persistent connection per viewer
-                would have been infrastructure bought to solve a problem nobody
-                had.</p>
+              <p>There are no sockets. Pages stay current through server-rendered revalidation and an explicit refresh. A volleyball roster changes a few times an hour, so a persistent connection per viewer would be infrastructure with nothing to do.</p>
             </article>
             <article className="ed-decision">
-              <h3 className="ed-h3">Installable, deliberately not offline</h3>
+              <h3 className="ed-h3">Installable, with no offline mode</h3>
               <p>The app installs to a phone home screen, and its service worker
-                says in a comment that it caches nothing on purpose. An app whose
-                entire content is who else is playing tonight has nothing honest
-                to show you offline.</p>
+                caches nothing, and a comment in it says why: an app about who is playing tonight has nothing useful to show offline.</p>
             </article>
             <article className="ed-decision">
               <h3 className="ed-h3">One shell, four roles</h3>
               <p>Player, host, cohost and admin are separate passwordless sessions
                 that can be held at the same time, so testing a host flow
                 doesn&apos;t cost you your player session. Host access is
-                approval-gated rather than self-serve — publishing a game takes on
+                approval-gated rather than self-serve, because publishing a game takes on
                 other people&apos;s money and evenings.</p>
             </article>
             <article className="ed-decision">
-              <h3 className="ed-h3">The scoreboard is a route, not a modal</h3>
+              <h3 className="ed-h3">The scoreboard has its own URL</h3>
               <p>Live scoring opens over the league page as an intercepting parallel
                 route: a real URL you can send to the person holding the clipboard,
                 that still renders as a modal over the standings when you click
                 into it from there.</p>
             </article>
           </div>
-        </Reveal>
         </div>
       </section>
 
       <section className="ed-section" id="stack" aria-labelledby="stack-heading">
         <div className="ed-container">
-        <h2 className="ed-label" id="stack-heading">stack</h2>
-        <Reveal>
+        <h2 className="ed-label" id="stack-heading">Stack</h2>
           <div className="cs-stack-cols">
             <div className="ed-service">
-              <span className="ed-service-n">// web</span>
+              <h3 className="ed-h3">Web</h3>
               <ul className="ed-dash">
-                <li>Next.js 16 · App Router</li>
-                <li>React 19 · server components</li>
+                <li>Next.js 16 (App Router)</li>
+                <li>React 19 server components</li>
                 <li>TypeScript</li>
                 <li>Tailwind CSS v4</li>
                 <li>Zod at every boundary</li>
@@ -377,56 +326,44 @@ export default function SixBackCaseStudy() {
               </ul>
             </div>
             <div className="ed-service">
-              <span className="ed-service-n">// api</span>
+              <h3 className="ed-h3">API</h3>
               <ul className="ed-dash">
-                <li>ASP.NET Core · .NET 10</li>
-                <li>EF Core · Npgsql</li>
+                <li>ASP.NET Core on .NET 10</li>
+                <li>EF Core with Npgsql</li>
                 <li>Vertical slice features</li>
                 <li>Transactional outbox</li>
-                <li>xUnit · Testcontainers</li>
+                <li>xUnit and Testcontainers</li>
               </ul>
             </div>
             <div className="ed-service">
-              <span className="ed-service-n">// infra</span>
+              <h3 className="ed-h3">Infrastructure</h3>
               <ul className="ed-dash">
                 <li>Postgres 16</li>
-                <li>Docker Compose · Coolify</li>
-                <li>Vercel · cron + blob storage</li>
-                <li>Gmail API · read-only</li>
-                <li>Resend · transactional email</li>
+                <li>Docker Compose on Coolify</li>
+                <li>Vercel cron and blob storage</li>
+                <li>Gmail API, read-only</li>
+                <li>Resend for transactional email</li>
                 <li>Self-hosted WhatsApp HTTP API</li>
               </ul>
             </div>
           </div>
-        </Reveal>
         </div>
       </section>
 
-      <div className="ed-container ed-cta-wrap">
-        <div className="ed-window ed-cta">
-          <div className="ed-window-bar">
-            <span className="ed-window-dot is-live" aria-hidden />
-            <span className="ed-window-title">next_steps.md</span>
-            <span className="ed-window-meta">// currently taking on new projects</span>
-          </div>
-          <div className="ed-window-body">
-            <h2 className="ed-display-l">
-              Your problem is weirder than a payment form.
-              <br />
-              <span className="is-quiet">Good. Those are the </span>
-              <Mark>fun ones.</Mark>
-            </h2>
-            <div className="ed-cta-actions">
-              <Button href="/#contact" arrow>
-                Start a project
-              </Button>
-              <Button href="/#work" variant="secondary">
-                Back to the index
-              </Button>
-            </div>
+      <section className="ed-section ed-cta" aria-labelledby="cta-heading">
+        <div className="ed-container">
+          <h2 className="ed-display-l" id="cta-heading">
+            Got a problem stranger than a payment form? I want to hear it.
+          </h2>
+          <p className="ed-lede">Odd constraints are the projects I do my best work on.</p>
+          <div className="ed-cta-actions">
+            <Button href="/#contact">Start a project</Button>
+            <Button href="/#work" variant="secondary">
+              Back to the index
+            </Button>
           </div>
         </div>
-      </div>
+      </section>
       </main>
 
       <SiteFooter base="/" />

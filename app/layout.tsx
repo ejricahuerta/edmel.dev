@@ -26,10 +26,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.edmel.dev"),
   title: {
     default: "edmel.dev",
-    template: "%s · edmel.dev",
+    template: "%s | edmel.dev",
   },
   description:
-    "Enterprise quality, startup speed. De-slop vibe-coded apps and lock down the data. Edmel Ricahuerta.",
+    "I fix vibe-coded apps: clean up the UI, lock down the data, and rebuild what can't be saved. Edmel Ricahuerta, Toronto.",
   openGraph: {
     type: "website",
     siteName: "edmel.dev",

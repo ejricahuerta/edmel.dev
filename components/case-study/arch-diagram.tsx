@@ -88,45 +88,45 @@ export function ArchDiagram() {
           browser
         </text>
         <text x="60" y="72" className="cd-node-sub">
-          players · hosts
+          players, hosts
         </text>
 
         <text x="60" y="170" className="cd-node-title">
-          spa · next.js
+          spa: next.js
         </text>
         <text x="60" y="190" className="cd-node-sub">
-          rsc · server actions
+          rsc, server actions
         </text>
 
         <text x="370" y="170" className="cd-node-title">
-          cron · same image
+          cron: same image
         </text>
         <text x="370" y="190" className="cd-node-sub">
           background worker
         </text>
 
         <text x="60" y="310" className="cd-node-title">
-          api · asp.net core
+          api: asp.net core
         </text>
         <text x="60" y="330" className="cd-node-sub">
-          17 vertical slices · 195 routes
+          17 vertical slices, 195 routes
         </text>
         <text x="60" y="352" className="cd-node-note">
-          <tspan className="cd-num">3</tspan> · match signed code + amount
+          <tspan className="cd-num">3</tspan>. match signed code + amount
         </text>
 
         <text x="60" y="470" className="cd-node-title">
           postgres 16
         </text>
         <text x="60" y="490" className="cd-node-sub">
-          37 tables · 26 migrations
+          37 tables, 26 migrations
         </text>
 
         <text x="760" y="172" className="cd-node-title">
-          resend · email
+          resend: email
         </text>
         <text x="760" y="244" className="cd-node-title">
-          waha · whatsapp
+          waha: whatsapp
         </text>
 
         <text x="760" y="320" className="cd-node-title">
@@ -147,23 +147,23 @@ export function ArchDiagram() {
           no db credentials here
         </text>
         <text x="475" y="252" className="cd-edge-label">
-          60s loop · 7 jobs
+          60s loop, 7 jobs
         </text>
         <text x="180" y="410" className="cd-edge-label">
           ef core
         </text>
         <text x="674" y="302" className="cd-edge-label cd-mid">
-          <tspan className="cd-num">1</tspan> · poll host inbox
+          <tspan className="cd-num">1</tspan>. poll host inbox
         </text>
         <text x="660" y="364" className="cd-edge-label cd-mid">
-          <tspan className="cd-num">2</tspan> · interac email
+          <tspan className="cd-num">2</tspan>. interac email
         </text>
         <text x="480" y="410" className="cd-edge-label">
-          <tspan className="cd-num">4</tspan> · mark paid
+          <tspan className="cd-num">4</tspan>. mark paid
         </text>
         {/* Below the dashed frame: above it would run into the waha node. */}
         <text x="584" y="396" className="cd-legend">
-          /// reconciliation loop
+          reconciliation loop
         </text>
       </svg>
 
@@ -224,31 +224,31 @@ export function ArchDiagram() {
 
         {/* node labels */}
         <text x="30" y="39" className="cd-node-title">
-          browser · players + hosts
+          browser: players + hosts
         </text>
 
         <text x="28" y="122" className="cd-node-title">
-          spa · next.js
+          spa: next.js
         </text>
         <text x="28" y="144" className="cd-node-sub">
-          rsc · actions
+          rsc, actions
         </text>
 
         <text x="230" y="122" className="cd-node-title">
-          cron · worker
+          cron: worker
         </text>
         <text x="230" y="144" className="cd-node-sub">
           same image
         </text>
 
         <text x="30" y="286" className="cd-node-title">
-          api · asp.net core
+          api: asp.net core
         </text>
         <text x="30" y="308" className="cd-node-sub">
-          17 slices · 195 routes
+          17 slices, 195 routes
         </text>
         <text x="30" y="332" className="cd-node-note">
-          <tspan className="cd-num">3</tspan> · match code + amount
+          <tspan className="cd-num">3</tspan>. match code + amount
         </text>
 
         <text x="146" y="482" className="cd-node-title">
@@ -262,7 +262,7 @@ export function ArchDiagram() {
           postgres 16
         </text>
         <text x="30" y="652" className="cd-node-sub">
-          37 tables · 26 migrations
+          37 tables, 26 migrations
         </text>
 
         {/* edge labels */}
@@ -273,13 +273,13 @@ export function ArchDiagram() {
           no db credentials
         </text>
         <text x="196" y="242" className="cd-edge-label">
-          60s · 7 jobs
+          60s, 7 jobs
         </text>
         <text x="130" y="376" className="cd-edge-label">
-          <tspan className="cd-num">1</tspan> · poll inbox
+          <tspan className="cd-num">1</tspan>. poll inbox
         </text>
         <text x="130" y="404" className="cd-edge-label">
-          <tspan className="cd-num">2</tspan> · interac email
+          <tspan className="cd-num">2</tspan>. interac email
         </text>
         {/* Clear of the two verticals in the left lane: a halo masks glyphs
             but not the gaps between words, so these sit beside the edges
@@ -288,7 +288,7 @@ export function ArchDiagram() {
           ef core
         </text>
         <text x="150" y="584" className="cd-edge-label">
-          <tspan className="cd-num">4</tspan> · mark paid
+          <tspan className="cd-num">4</tspan>. mark paid
         </text>
       </svg>
     </>

@@ -6,7 +6,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
   const site: [string, string][] = [
     ["Services", `${base}#services`],
     ["Work", `${base}#work`],
-    ["Known issues", `${base}#known-issues`],
+    ["Problems", `${base}#known-issues`],
     ["Case study", "/work/6ixback"],
   ];
   return (
@@ -16,8 +16,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
           <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
             <Logo variant="wordmark" height={36} />
             <p className="ed-small" style={{ maxWidth: "28em" }}>
-              Enterprise quality. Startup speed. Rescue engineering for apps that
-              outgrew the demo.
+              Rescue engineering for vibe-coded apps that outgrew the demo.
             </p>
           </div>
           <div>
@@ -31,7 +30,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
             </ul>
           </div>
           <div>
-            <h4>Elsewhere</h4>
+            <h4>Profiles</h4>
             <ul>
               {SOCIALS.map(([label, href]) => (
                 <li key={label}>
@@ -44,7 +43,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
           </div>
         </div>
         <div className="ed-footer-base">
-          <span>Toronto &amp; GTA · Edmel Ricahuerta</span>
+          <span>Edmel Ricahuerta, Toronto</span>
           <span>© {new Date().getFullYear()} edmel.dev</span>
         </div>
       </div>

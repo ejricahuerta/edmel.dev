@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Reveal } from "@/components/reveal";
-import { Button, StatusPill, type Status } from "@/components/ui";
+import { Button } from "@/components/ui";
 
 type IssueDetailBlock =
   | { type: "p"; text: string }
@@ -11,8 +10,6 @@ type IssueDetailBlock =
 
 type KnownIssue = {
   id: string;
-  status: Status;
-  fileLabel: string;
   summary: string;
   detail: IssueDetailBlock[];
 };
@@ -38,8 +35,6 @@ function IssueDetailBlocks({ blocks }: { blocks: IssueDetailBlock[] }) {
 const ISSUES: KnownIssue[] = [
   {
     id: "001",
-    status: "open",
-    fileLabel: "issue-001.md",
     summary: "UI looks like every other AI app",
     detail: [
       {
@@ -52,16 +47,14 @@ const ISSUES: KnownIssue[] = [
         items: [
           "typography and layout that match the brand",
           "one clear composition per screen",
-          "UI that feels built, not prompted",
+          "screens that look designed for your product",
         ],
       },
     ],
   },
   {
     id: "002",
-    status: "open",
-    fileLabel: "issue-002.md",
-    summary: "tables and auth are wide open",
+    summary: "Tables and auth are wide open",
     detail: [
       {
         type: "p",
@@ -71,7 +64,7 @@ const ISSUES: KnownIssue[] = [
         type: "bullets",
         lead: "Lock it down properly:",
         items: [
-          "row-level security that matches real users",
+          "row-level security that matches who your users are",
           "auth flows that don't trust the client",
           "API routes that check who is asking",
         ],
@@ -80,9 +73,7 @@ const ISSUES: KnownIssue[] = [
   },
   {
     id: "003",
-    status: "progress",
-    fileLabel: "issue-003.md",
-    summary: "secrets and keys live in the client",
+    summary: "Secrets and keys live in the client",
     detail: [
       {
         type: "p",
@@ -96,8 +87,6 @@ const ISSUES: KnownIssue[] = [
   },
   {
     id: "004",
-    status: "progress",
-    fileLabel: "issue-004.md",
     summary: "AI breaks three things when you add one",
     detail: [
       {
@@ -108,18 +97,16 @@ const ISSUES: KnownIssue[] = [
         type: "bullets",
         lead: "Stabilize first:",
         items: [
-          "boundaries where the AI pasted chaos",
+          "clear boundaries between the parts of the code",
           "coverage where risk lives",
-          "changes you can ship without roulette",
+          "changes you can ship with confidence",
         ],
       },
     ],
   },
   {
     id: "005",
-    status: "resolved",
-    fileLabel: "issue-005.md",
-    summary: "demo works, real users scare you",
+    summary: "The demo works, but paying users scare you",
     detail: [
       {
         type: "p",
@@ -181,11 +168,6 @@ export function KnownIssues() {
     }
   }, [openId, close]);
 
-  const counts = ISSUES.reduce(
-    (acc, i) => ({ ...acc, [i.status]: acc[i.status] + 1 }),
-    { open: 0, progress: 0, resolved: 0 } as Record<Status, number>,
-  );
-
   const modal =
     active && portalEl ? (
       <div className="ed-scrim" role="presentation" onClick={closeAndReturnFocus}>
@@ -198,19 +180,7 @@ export function KnownIssues() {
         >
           <div className="ed-window">
             <div className="ed-window-bar">
-              <span
-                className="ed-window-dot"
-                style={{
-                  background:
-                    active.status === "resolved"
-                      ? "var(--brand)"
-                      : active.status === "progress"
-                        ? "var(--info)"
-                        : "var(--error)",
-                }}
-                aria-hidden
-              />
-              <span className="ed-window-title">{active.fileLabel}</span>
+              <span className="ed-window-title">Problem</span>
               <button
                 ref={closeRef}
                 type="button"
@@ -222,13 +192,12 @@ export function KnownIssues() {
               </button>
             </div>
             <div className="ed-window-body">
-              <StatusPill status={active.status} />
               <h3 className="ed-h2" id={titleId}>
                 {active.summary}
               </h3>
               <IssueDetailBlocks blocks={active.detail} />
               <div>
-                <Button href="#contact" arrow onClick={close}>
+                <Button href="#contact" onClick={close}>
                   Fix this in my app
                 </Button>
               </div>
@@ -240,45 +209,25 @@ export function KnownIssues() {
 
   return (
     <>
-      <Reveal>
-        <ul className="ed-issues">
-          {ISSUES.map((issue) => (
-            <li key={issue.id} className="ed-issue">
-              <button
-                id={`issue-trigger-${issue.id}`}
-                type="button"
-                className="ed-issue-btn"
-                onClick={() => open(issue.id)}
-                aria-haspopup="dialog"
-                aria-expanded={openId === issue.id}
-              >
-                <span className="ed-issue-id">#{issue.id}</span>
-                <span className="ed-issue-sum">{issue.summary}</span>
-                <span className="ed-issue-status">
-                  <StatusPill status={issue.status} />
-                </span>
-                <span className="ed-issue-go" aria-hidden>
-                  {"\u2192"}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className="ed-issues-foot">
-          <span>
-            <b>{counts.open}</b> open
-          </span>
-          <span>
-            <b>{counts.progress}</b> in progress
-          </span>
-          <span>
-            <b>{counts.resolved}</b> resolved
-          </span>
-          <span>
-            assigned to: <b>edmel</b>
-          </span>
-        </div>
-      </Reveal>
+      <ul className="ed-issues">
+        {ISSUES.map((issue) => (
+          <li key={issue.id} className="ed-issue">
+            <button
+              id={`issue-trigger-${issue.id}`}
+              type="button"
+              className="ed-issue-btn"
+              onClick={() => open(issue.id)}
+              aria-haspopup="dialog"
+              aria-expanded={openId === issue.id}
+            >
+              <span className="ed-issue-sum">{issue.summary}</span>
+              <span className="ed-issue-go" aria-hidden>
+                +
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
       {portalEl && modal ? createPortal(modal, portalEl) : null}
     </>
   );

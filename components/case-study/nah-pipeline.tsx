@@ -5,11 +5,11 @@
 type Node = { title: string; sub: string; className: string };
 
 const NODES: Node[] = [
-  { title: "Offer pop-up", sub: "pay · minutes · km · 15 s", className: "cd-ext" },
+  { title: "Offer pop-up", sub: "pay, minutes, km, 15 s", className: "cd-ext" },
   { title: "Accessibility service", sub: "delivery app's windows only", className: "cd-cron" },
-  { title: "Screenshot + OCR", sub: "ML Kit, on the phone · ~1/s", className: "cd-gmail" },
+  { title: "Screenshot + OCR", sub: "ML Kit on the phone, ~1/s", className: "cd-gmail" },
   { title: "OfferParser", sub: "forgives OCR, never guesses", className: "cd-gmail" },
-  { title: "Scorer", sub: "your rules · exact maths", className: "cd-api" },
+  { title: "Scorer", sub: "your rules, exact maths", className: "cd-api" },
   { title: "Verdict card + voice", sub: "docked above the offer", className: "cd-spa" },
 ];
 
@@ -87,10 +87,10 @@ export function NahPipeline() {
           two reads must agree
         </text>
         <text x="32" y="22" className="cd-legend">
-          // all on the phone · no internet permission
+          all on the phone, no internet permission
         </text>
         <text x="984" y="384" className="cd-legend" textAnchor="end">
-          // it never taps the offer
+          it never taps the offer
         </text>
       </svg>
 
@@ -133,10 +133,10 @@ export function NahPipeline() {
           two reads agree
         </text>
         <text x="16" y="28" className="cd-legend">
-          // all on the phone · no internet
+          all on the phone, no internet
         </text>
         <text x="16" y={tallH + 34} className="cd-legend">
-          // it never taps the offer
+          it never taps the offer
         </text>
       </svg>
     </>

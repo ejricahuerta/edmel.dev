@@ -18,7 +18,6 @@ export function Shot({
       <div className="cs-shot-pair">
         <div className="cs-shot-frame">
           <div className="ed-window-bar">
-            <span className="ed-window-dot" aria-hidden />
             <span className="ed-window-title">{url}</span>
           </div>
           <img
