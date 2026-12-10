@@ -38,19 +38,17 @@ const TOOLS = [
 ] as const;
 
 export function Ticker() {
-  const doubled = [...TOOLS, ...TOOLS];
   return (
-    <div className="ed-ticker" role="region" aria-label="Stack I work in">
-      <div className="ed-ticker-track">
-        {doubled.map((t, i) => (
-          <span
-            key={`${t}-${i}`}
-            className="ed-ticker-item"
-            aria-hidden={i >= TOOLS.length ? true : undefined}
-          >
-            {t}
-          </span>
-        ))}
+    <div className="ed-ticker">
+      <div className="ed-container">
+        <p className="ed-ticker-label">Tools I work with</p>
+        <ul className="ed-ticker-track">
+          {TOOLS.map((t) => (
+            <li key={t} className="ed-ticker-item">
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

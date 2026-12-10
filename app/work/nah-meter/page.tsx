@@ -9,14 +9,14 @@ import { Button, Chips, SpecList } from "@/components/ui";
 const BASE = "/case-studies/nah-meter";
 
 export const metadata: Metadata = {
-  title: "nah.meter — a one-word verdict on every delivery offer",
+  title: "nah.meter: a one-word verdict on every delivery offer",
   description:
     "Case study: an offline Android app that reads each delivery offer off the screen, scores it against the courier's own rules, and answers in one word before the 15-second timer runs out. It never taps anything and never goes online.",
   alternates: { canonical: "/work/nah-meter" },
   openGraph: {
     type: "article",
     url: "/work/nah-meter",
-    title: "nah.meter — bad offer? Just say nah.",
+    title: "nah.meter: a one-word verdict on every delivery offer",
     description:
       "Reads delivery offers with on-device OCR, does the $/hr maths, and answers bet!, meh. or nah. Advice only, fully offline.",
     images: [
@@ -64,8 +64,7 @@ export default function NahMeterCaseStudy() {
 
             <div className="ed-window">
               <div className="ed-window-bar">
-                <span className="ed-window-dot" aria-hidden />
-                <span className="ed-window-title">nah-meter.json</span>
+                <span className="ed-window-title">Project facts</span>
               </div>
               <div className="ed-window-body">
                 <SpecList
@@ -97,8 +96,7 @@ export default function NahMeterCaseStudy() {
             <figure className="cs-figure">
               <div className="cs-shot-frame">
                 <div className="ed-window-bar">
-                  <span className="ed-window-dot" aria-hidden />
-                  <span className="ed-window-title">nahmeter-promo.mp4</span>
+                  <span className="ed-window-title">Promo video</span>
                 </div>
                 <video
                   className="cs-video"
@@ -113,8 +111,7 @@ export default function NahMeterCaseStudy() {
                 />
               </div>
               <figcaption className="ed-comment">
-                // the promo, also built in code: Remotion, the app&apos;s own tokens and scoring
-                logic, a voiceover cut to the frame
+                The promo is built in code too, with Remotion, the app&apos;s own tokens and scoring logic, and a voiceover cut to the frame.
               </figcaption>
             </figure>
           </div>
@@ -162,7 +159,7 @@ export default function NahMeterCaseStudy() {
                 </div>
               </div>
               <div className="ed-service">
-                <h3 className="ed-h2">The tallest number, not the biggest</h3>
+                <h3 className="ed-h2">Pay is the tallest number on screen</h3>
                 <div className="ed-service-d">
                   Pages behind the pop-up have their own dollar amounts. The pay is the dollar
                   figure in the tallest text in the band above the trip line, never the largest
@@ -181,8 +178,7 @@ export default function NahMeterCaseStudy() {
             </div>
             <div className="cs-note">
               <p className="ed-body">
-                The honest trade-off: OCR is the main path because the accessible one is closed,
-                and it costs about a second per verdict. Every parser fix starts as a unit test
+                The trade-off: OCR is the main path because the accessible one is closed, and it costs about a second per verdict. Every parser fix starts as a unit test
                 built from the exact lines a courier pasted from the app&apos;s diagnostics log.
               </p>
             </div>
@@ -195,7 +191,7 @@ export default function NahMeterCaseStudy() {
               <figure className="cs-figure">
                 <NahPipeline />
                 <figcaption className="ed-comment">
-                  // one phone, no network, and the read-twice step picked out in lime
+                  One phone, no network. The read-twice step is highlighted in lime.
                 </figcaption>
               </figure>
               <div className="cs-note">
@@ -225,7 +221,7 @@ export default function NahMeterCaseStudy() {
 
         <section className="ed-section" id="decisions" aria-labelledby="decisions-heading">
           <div className="ed-container">
-            <h2 className="ed-label" id="decisions-heading">Decisions I&apos;d defend</h2>
+            <h2 className="ed-label" id="decisions-heading">Key decisions</h2>
               <div className="ed-cards">
                 <article className="ed-decision">
                   <h3 className="ed-h3">Advice only, never a tap</h3>
@@ -247,8 +243,7 @@ export default function NahMeterCaseStudy() {
                   <h3 className="ed-h3">&ldquo;can&apos;t read.&rdquo; beats a confident wrong answer</h3>
                   <p>
                     A verdict someone acts on in fifteen seconds has to be right or absent. Any
-                    number the parser can&apos;t stand behind turns the card grey, rather than into
-                    a best guess dressed up as an answer.
+                    number the parser can&apos;t stand behind turns the card grey instead of showing a best guess.
                   </p>
                 </article>
                 <article className="ed-decision">
@@ -265,7 +260,7 @@ export default function NahMeterCaseStudy() {
                     The verdict can be spoken, &ldquo;nah. 15 an hour&rdquo;, on media volume at
                     the courier&apos;s level, because the delivery app turns navigation volume down.
                     Whole dollars, because &ldquo;fourteen nineteen per hour&rdquo; is noise at 60
-                    km/h. Silent on calls.
+                    km/h. It stays silent during calls.
                   </p>
                 </article>
               </div>
@@ -277,7 +272,7 @@ export default function NahMeterCaseStudy() {
             <h2 className="ed-label" id="practice-heading">Debugging a phone I don&apos;t hold</h2>
               <div className="ed-services">
                 <div className="ed-service">
-                  <span className="ed-service-n">// diagnostics</span>
+                  
                   <h3 className="ed-h2">A log written for pasting</h3>
                   <div className="ed-service-d">
                     The app keeps the last 150 entries on the phone: the delivery app coming and
@@ -287,7 +282,7 @@ export default function NahMeterCaseStudy() {
                   </div>
                 </div>
                 <div className="ed-service">
-                  <span className="ed-service-n">// core</span>
+                  
                   <h3 className="ed-h2">The logic has no Android in it</h3>
                   <div className="ed-service-d">
                     Parsing and scoring live in a plain Kotlin module with exact BigDecimal maths,
@@ -296,7 +291,7 @@ export default function NahMeterCaseStudy() {
                   </div>
                 </div>
                 <div className="ed-service">
-                  <span className="ed-service-n">// releases</span>
+                  
                   <h3 className="ed-h2">Every merge is a signed build</h3>
                   <div className="ed-service-d">
                     Each merge to main runs the tests and publishes a signed APK as a GitHub
@@ -305,7 +300,7 @@ export default function NahMeterCaseStudy() {
                   </div>
                 </div>
                 <div className="ed-service">
-                  <span className="ed-service-n">// design</span>
+                  
                   <h3 className="ed-h2">Colour only means a verdict</h3>
                   <div className="ed-service-d">
                     Black, white and Geist, from one token file. Colour appears in exactly one
@@ -322,7 +317,7 @@ export default function NahMeterCaseStudy() {
             <h2 className="ed-label" id="stack-heading">Stack</h2>
               <div className="cs-stack-cols">
                 <div className="ed-service">
-                  <span className="ed-service-n">// app</span>
+                  <h3 className="ed-h3">App</h3>
                   <ul className="ed-dash">
                     <li>Kotlin and Jetpack Compose</li>
                     <li>Accessibility service + overlay</li>
@@ -332,7 +327,7 @@ export default function NahMeterCaseStudy() {
                   </ul>
                 </div>
                 <div className="ed-service">
-                  <span className="ed-service-n">// core</span>
+                  <h3 className="ed-h3">Core</h3>
                   <ul className="ed-dash">
                     <li>Plain Kotlin module</li>
                     <li>BigDecimal scoring</li>
@@ -341,7 +336,7 @@ export default function NahMeterCaseStudy() {
                   </ul>
                 </div>
                 <div className="ed-service">
-                  <span className="ed-service-n">// delivery</span>
+                  <h3 className="ed-h3">Delivery</h3>
                   <ul className="ed-dash">
                     <li>GitHub Actions</li>
                     <li>Signed APK per merge</li>
@@ -356,9 +351,9 @@ export default function NahMeterCaseStudy() {
       <section className="ed-section ed-cta" aria-labelledby="cta-heading">
         <div className="ed-container">
           <h2 className="ed-display-l" id="cta-heading">
-            Building for people who have fifteen seconds, not a desk?
+            Building for people who decide in fifteen seconds?
           </h2>
-          <p className="ed-lede">That constraint is the interesting part. Tell me about it.</p>
+          <p className="ed-lede">Tight constraints are the interesting part. Tell me about yours.</p>
           <div className="ed-cta-actions">
             <Button href="/#contact">Start a project</Button>
             <Button href="/#work" variant="secondary">

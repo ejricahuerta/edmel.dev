@@ -99,14 +99,14 @@ export function Chips({ items, label = "Stack" }: { items: string[]; label?: str
 export function Window({
   title,
   meta,
-  live,
+  
   className,
   id,
   children,
 }: {
   title: ReactNode;
   meta?: ReactNode;
-  live?: boolean;
+  
   className?: string;
   id?: string;
   children: ReactNode;
@@ -114,7 +114,7 @@ export function Window({
   return (
     <div className={["ed-window", className].filter(Boolean).join(" ")} id={id}>
       <div className="ed-window-bar">
-        <span className={live ? "ed-window-dot is-live" : "ed-window-dot"} aria-hidden />
+        
         <span className="ed-window-title">{title}</span>
         {meta ? <span className="ed-window-meta">{meta}</span> : null}
       </div>

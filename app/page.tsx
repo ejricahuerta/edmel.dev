@@ -84,8 +84,7 @@ export default function Home() {
                 </Squiggle>
               </h3>
               <p className="ed-service-d">
-                Kill the generic AI look. Typography, layout, and brand that feel
-                intentional, not another card stack that could belong to anyone.
+                Typography, layout and branding chosen for your product, so it stops looking like every other AI app.
               </p>
             </article>
             <article className="ed-service">
@@ -105,8 +104,7 @@ export default function Home() {
                 </Squiggle>
               </h3>
               <p className="ed-service-d">
-                Auth, RLS, secrets, API routes. Stop treating &quot;it works in the
-                demo&quot; as a security model.
+                Auth, row-level security, secrets and API routes, checked against who should actually see what.
               </p>
             </article>
             <article className="ed-service">
@@ -126,8 +124,7 @@ export default function Home() {
                 </Squiggle>
               </h3>
               <p className="ed-service-d">
-                Tests where it hurts, seams where AI pasted chaos, so the next
-                Cursor session doesn’t break production.
+                Tests around the risky parts and clear boundaries in the code, so the next AI-assisted change doesn&apos;t break production.
               </p>
             </article>
             <article className="ed-service">
@@ -147,8 +144,7 @@ export default function Home() {
                 </Squiggle>
               </h3>
               <p className="ed-service-d">
-                Keep the product idea. Replace the parts that are unmaintainable.
-                Phased, not a six-month freeze.
+                Keep the product and replace the unmaintainable parts in phases, without freezing your roadmap for six months.
               </p>
             </article>
           </div>
@@ -174,19 +170,7 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Takes any{" "}
-                  <Squiggle
-                    inLink
-                    variant="warn"
-                    code="DataUnreadable"
-                    message={
-                      <>
-                        Type <span className="tt-type">image</span> is not readable
-                        by humans
-                      </>
-                    }
-                  >
-                    chart screenshot
-                  </Squiggle>{" "}
+                  chart screenshot{" "}
                   and returns a plain-English summary:
                   <ul className="ed-dash">
                     <li>what it shows</li>
@@ -204,19 +188,7 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Converts any{" "}
-                  <Squiggle
-                    inLink
-                    variant="error"
-                    code="ReportUnparsed"
-                    message={
-                      <>
-                        Cannot read <span className="tt-type">PDF | CSV | URL</span>{" "}
-                        without translation layer
-                      </>
-                    }
-                  >
-                    business report
-                  </Squiggle>{" "}
+                  business report{" "}
                   (PDF, CSV, URL, or pasted text) into four plain-English outputs:
                   <ul className="ed-dash">
                     <li>summary</li>
@@ -235,19 +207,7 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Auto-generates{" "}
-                  <Squiggle
-                    inLink
-                    variant="warn"
-                    code="GenericPitch"
-                    message={
-                      <>
-                        Expected: <span className="tt-type">builtDemo</span>,
-                        received: <span className="tt-type">genericEmail</span>
-                      </>
-                    }
-                  >
-                    personalized demo websites
-                  </Squiggle>{" "}
+                  personalized demo websites{" "}
                   for prospects using their Google Business Profile, so agencies
                   send a built demo instead of a generic pitch.
                 </div>
@@ -272,19 +232,7 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Reads every{" "}
-                  <Squiggle
-                    inLink
-                    variant="warn"
-                    code="RateNotShown"
-                    message={
-                      <>
-                        Expected: <span className="tt-type">perHour</span>, received:{" "}
-                        <span className="tt-type">pay | minutes | km</span>
-                      </>
-                    }
-                  >
-                    delivery offer
-                  </Squiggle>{" "}
+                  delivery offer{" "}
                   off the screen with on-device OCR, does the $/hr maths against the
                   courier&apos;s own rules, and answers in one word before the timer runs out.
                   Never taps, never goes online.
@@ -310,19 +258,7 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Toronto and the GTA&apos;s home for{" "}
-                  <Squiggle
-                    inLink
-                    variant="warn"
-                    code="CourtNotFound"
-                    message={
-                      <>
-                        Cannot resolve <span className="tt-type">pickupGame</span>{" "}
-                        without a schedule
-                      </>
-                    }
-                  >
-                    pickup volleyball
-                  </Squiggle>
+                  pickup volleyball
                   : browse drop-ins, join leagues, and host games with direct
                   e-Transfer to captains. No platform fees, and no payment
                   processor anywhere in the system.
@@ -337,26 +273,14 @@ export default function Home() {
                 </div>
                 <div className="ed-card-desc">
                   Property, estate, and house{" "}
-                  <Squiggle
-                    inLink
-                    variant="error"
-                    code="SpaceUncleared"
-                    message={
-                      <>
-                        Expected: <span className="tt-type">emptyReady</span>,
-                        received: <span className="tt-type">cluttered</span>
-                      </>
-                    }
-                  >
-                    cleanout service
-                  </Squiggle>{" "}
+                  cleanout service{" "}
                   for Toronto and the GTA. Quote flow, documented clearing, and a
                   path from assessment to swept handoff.
                 </div>
               </a>
             </div>
             <a href="#contact" className="ed-more">
-              More in progress. Get in touch if you want to see it.
+              More is in progress. Get in touch if you want an early look.
             </a>
           </div>
         </Section>

@@ -76,12 +76,10 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
   if (successEmail) {
     return (
       <div className="ed-success" role="status" id="form-success">
-        <div className="ok">{"\u2713"} request received</div>
-        <div>
-          <span className="k">reply_to: </span>
-          <span className="v">{successEmail}</span>
-        </div>
-        <div className="c">// I&apos;ll be in touch at the email you left.</div>
+        <p className="ed-h3">Thanks, I&apos;ve got it.</p>
+        <p className="ed-body">
+          I&apos;ll reply to <strong>{successEmail}</strong>.
+        </p>
       </div>
     );
   }
@@ -188,7 +186,7 @@ export function ContactForm({ initialMessage = "" }: ContactFormProps) {
       ) : null}
 
       <div className="ed-form-actions">
-        <span className="ed-comment">// no obligation, just a conversation</span>
+        <span className="ed-small">No obligation.</span>
         <Button onClick={() => void submit()} disabled={isSubmitting}>
           {isSubmitting ? "Sending…" : "Get it production-ready"}
         </Button>

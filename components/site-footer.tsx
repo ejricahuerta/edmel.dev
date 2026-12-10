@@ -30,7 +30,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
             </ul>
           </div>
           <div>
-            <h4>Elsewhere</h4>
+            <h4>Profiles</h4>
             <ul>
               {SOCIALS.map(([label, href]) => (
                 <li key={label}>

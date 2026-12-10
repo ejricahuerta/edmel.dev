@@ -10,7 +10,6 @@ type IssueDetailBlock =
 
 type KnownIssue = {
   id: string;
-  fileLabel: string;
   summary: string;
   detail: IssueDetailBlock[];
 };
@@ -36,7 +35,6 @@ function IssueDetailBlocks({ blocks }: { blocks: IssueDetailBlock[] }) {
 const ISSUES: KnownIssue[] = [
   {
     id: "001",
-    fileLabel: "issue-001.md",
     summary: "UI looks like every other AI app",
     detail: [
       {
@@ -49,14 +47,13 @@ const ISSUES: KnownIssue[] = [
         items: [
           "typography and layout that match the brand",
           "one clear composition per screen",
-          "UI that feels built, not prompted",
+          "screens that look designed for your product",
         ],
       },
     ],
   },
   {
     id: "002",
-    fileLabel: "issue-002.md",
     summary: "Tables and auth are wide open",
     detail: [
       {
@@ -76,7 +73,6 @@ const ISSUES: KnownIssue[] = [
   },
   {
     id: "003",
-    fileLabel: "issue-003.md",
     summary: "Secrets and keys live in the client",
     detail: [
       {
@@ -91,7 +87,6 @@ const ISSUES: KnownIssue[] = [
   },
   {
     id: "004",
-    fileLabel: "issue-004.md",
     summary: "AI breaks three things when you add one",
     detail: [
       {
@@ -102,16 +97,15 @@ const ISSUES: KnownIssue[] = [
         type: "bullets",
         lead: "Stabilize first:",
         items: [
-          "boundaries where the AI pasted chaos",
+          "clear boundaries between the parts of the code",
           "coverage where risk lives",
-          "changes you can ship without roulette",
+          "changes you can ship with confidence",
         ],
       },
     ],
   },
   {
     id: "005",
-    fileLabel: "issue-005.md",
     summary: "The demo works, but paying users scare you",
     detail: [
       {
@@ -186,8 +180,7 @@ export function KnownIssues() {
         >
           <div className="ed-window">
             <div className="ed-window-bar">
-              <span className="ed-window-dot" aria-hidden />
-              <span className="ed-window-title">{active.fileLabel}</span>
+              <span className="ed-window-title">Problem</span>
               <button
                 ref={closeRef}
                 type="button"
